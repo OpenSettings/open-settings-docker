@@ -19,7 +19,6 @@ var configuration = builder.Configuration
 
 var openSettingsConfiguration = configuration.GetSection("Configuration").Get<OpenSettingsConfiguration>();
 
-openSettingsConfiguration.Provider.LicenseKey = builder.Configuration["Configuration:LicenseKey"];
 openSettingsConfiguration.Selection = ServiceType.Provider;
 
 var dbResolver = DbResolver.Resolve(configuration);
@@ -73,9 +72,9 @@ app.Use(async (context, next) =>
     }
 });
 app.UseResponseCompression();
-app.UseOpenSettings(); // Updates instance status when the application is starting or stopping.
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseOpenSettings(); // Updates instance status when the application is starting or stopping & enables open-settings spa page for viewing and editing settings based on the selection.
 app.MapControllers();
 
 await app.RunAsync();

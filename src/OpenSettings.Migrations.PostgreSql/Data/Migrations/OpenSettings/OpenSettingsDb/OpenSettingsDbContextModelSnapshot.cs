@@ -297,6 +297,183 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.ToTable("Configurations");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.DataProtectionKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ActivationDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EncryptionAlgorithm")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("ExpiryDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FriendlyName")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("KeyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MasterKey")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ValidationAlgorithm")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Xml")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DataProtectionKeys");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("GlobalConfigurationId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("text");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("RestoredById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("GlobalConfigurationId");
+
+                    b.HasIndex("RestoredById");
+
+                    b.HasIndex("Version");
+
+                    b.HasIndex("Slug", "GlobalConfigurationId")
+                        .IsUnique();
+
+                    b.ToTable("GlobalConfigurationHistories");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("bytea");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("text");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("KeyLowercase", "ClientId", "IdentifierId")
+                        .IsUnique();
+
+                    b.ToTable("GlobalConfigurations");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.Property<int>("Id")
@@ -375,9 +552,6 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<int>("IdentifierId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("IpAddress")
-                        .HasColumnType("text");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
@@ -390,8 +564,14 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("NameLowercase")
                         .HasColumnType("text");
 
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("text");
+
                     b.PrimitiveCollection<int[]>("ReloadStrategies")
                         .HasColumnType("integer[]");
+
+                    b.Property<string>("RemoteIpAddress")
+                        .HasColumnType("text");
 
                     b.Property<int>("ServiceType")
                         .HasColumnType("integer");
@@ -496,7 +676,7 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<DateTime>("ExpiryTime")
+                    b.Property<DateTime>("ExpiryDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Owner")
@@ -506,6 +686,81 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.HasKey("Key");
 
                     b.ToTable("Locks");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AccessToken")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("AccessTokenExpiryDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("Audience")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AuthMethod")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("AuthType")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsSuccessful")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("Issuer")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Metadata")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("ProviderRegistryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("RefreshTokenExpiryDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RemoteIpAddress")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Scopes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("StateId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedOn");
+
+                    b.HasIndex("ProviderRegistryId");
+
+                    b.HasIndex("StateId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("StateId", "AuthMethod", "CreatedOn", "IsSuccessful");
+
+                    b.ToTable("LoginEntries");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -560,6 +815,59 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.HasIndex("UpdatedById");
 
                     b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ClientIdLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Host")
+                        .HasColumnType("text");
+
+                    b.Property<string>("InstanceDynamicId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("LastHeartbeatOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Scheme")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientIdLowercase");
+
+                    b.HasIndex("LastHeartbeatOn");
+
+                    b.HasIndex("Type");
+
+                    b.ToTable("ProviderRegistries");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", b =>
@@ -617,11 +925,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingHistorySqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<int>("CompressionLevel")
                         .HasColumnType("integer");
@@ -641,6 +947,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<Guid?>("RestoredById")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .HasColumnType("bytea");
@@ -653,9 +962,6 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Property<string>("Slug")
                         .HasColumnType("text");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Version")
                         .HasColumnType("text");
@@ -1133,8 +1439,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("AuthScheme")
-                        .HasColumnType("text");
+                    b.Property<int>("AuthType")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
@@ -1148,7 +1454,31 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("EmailLowercase")
                         .HasColumnType("text");
 
+                    b.Property<string>("ExternalId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FamilyName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FamilyNameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FullNameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<string>("GivenName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("GivenNameLowercase")
+                        .HasColumnType("text");
+
                     b.Property<string>("HashedPassword")
+                        .HasColumnType("text");
+
+                    b.Property<string>("IdentityProvider")
                         .HasColumnType("text");
 
                     b.Property<string>("Initials")
@@ -1157,19 +1487,19 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("LastLogin")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Locale")
                         .HasColumnType("text");
 
-                    b.Property<string>("NameLowercase")
+                    b.Property<string>("MiddleName")
                         .HasColumnType("text");
 
-                    b.Property<string>("OAuthProvider")
-                        .HasColumnType("text");
-
-                    b.Property<string>("ProviderId")
+                    b.Property<string>("PictureUrl")
                         .HasColumnType("text");
 
                     b.Property<byte[]>("RowVersion")
@@ -1320,6 +1650,44 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("UpdatedBy");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", "GlobalConfiguration")
+                        .WithMany("GlobalConfigurationHistories")
+                        .HasForeignKey("GlobalConfigurationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "RestoredBy")
+                        .WithMany()
+                        .HasForeignKey("RestoredById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("GlobalConfiguration");
+
+                    b.Navigation("RestoredBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
@@ -1352,6 +1720,23 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("App");
 
                     b.Navigation("Identifier");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", "ProviderRegistry")
+                        .WithMany()
+                        .HasForeignKey("ProviderRegistryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ProviderRegistry");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -1683,6 +2068,11 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("Instances");
 
                     b.Navigation("Settings");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Navigation("GlobalConfigurationHistories");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>

@@ -286,6 +286,179 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.ToTable("Configurations");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.DataProtectionKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ActivationDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EncryptionAlgorithm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiryDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FriendlyName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("KeyId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MasterKey")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ValidationAlgorithm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Xml")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DataProtectionKeys");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("BLOB");
+
+                    b.Property<int>("GlobalConfigurationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("RestoredById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("BLOB");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("GlobalConfigurationId");
+
+                    b.HasIndex("RestoredById");
+
+                    b.HasIndex("Version");
+
+                    b.HasIndex("Slug", "GlobalConfigurationId")
+                        .IsUnique();
+
+                    b.ToTable("GlobalConfigurationHistories");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("BLOB");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("BLOB");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("KeyLowercase", "ClientId", "IdentifierId")
+                        .IsUnique();
+
+                    b.ToTable("GlobalConfigurations");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.Property<int>("Id")
@@ -360,9 +533,6 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<int>("IdentifierId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("IpAddress")
-                        .HasColumnType("TEXT");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("INTEGER");
 
@@ -375,7 +545,13 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<string>("NameLowercase")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("TEXT");
+
                     b.PrimitiveCollection<string>("ReloadStrategies")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RemoteIpAddress")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ServiceType")
@@ -479,7 +655,7 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("ExpiryTime")
+                    b.Property<DateTime>("ExpiryDate")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Owner")
@@ -489,6 +665,81 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.HasKey("Key");
 
                     b.ToTable("Locks");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AccessToken")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("AccessTokenExpiryDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("Audience")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AuthMethod")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AuthType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsSuccessful")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("Issuer")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Metadata")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ProviderRegistryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("RefreshTokenExpiryDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RemoteIpAddress")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Scopes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StateId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedOn");
+
+                    b.HasIndex("ProviderRegistryId");
+
+                    b.HasIndex("StateId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("StateId", "AuthMethod", "CreatedOn", "IsSuccessful");
+
+                    b.ToTable("LoginEntries");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -545,6 +796,59 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ClientIdLowercase")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Host")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InstanceDynamicId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("LastHeartbeatOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Scheme")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientIdLowercase");
+
+                    b.HasIndex("LastHeartbeatOn");
+
+                    b.HasIndex("Type");
+
+                    b.ToTable("ProviderRegistries");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", b =>
                 {
                     b.Property<int>("Id")
@@ -598,9 +902,9 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingHistorySqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("CompressionLevel")
                         .HasColumnType("INTEGER");
@@ -620,6 +924,9 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<Guid?>("RestoredById")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .HasColumnType("BLOB");
@@ -631,9 +938,6 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Slug")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Version")
@@ -1102,8 +1406,8 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("AuthScheme")
-                        .HasColumnType("TEXT");
+                    b.Property<int>("AuthType")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("TEXT");
@@ -1117,7 +1421,31 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<string>("EmailLowercase")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ExternalId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FamilyName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FamilyNameLowercase")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FullNameLowercase")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GivenName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GivenNameLowercase")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("HashedPassword")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IdentityProvider")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Initials")
@@ -1126,19 +1454,19 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<bool>("IsActive")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("LastLogin")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Locale")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("NameLowercase")
+                    b.Property<string>("MiddleName")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("OAuthProvider")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("ProviderId")
+                    b.Property<string>("PictureUrl")
                         .HasColumnType("TEXT");
 
                     b.Property<byte[]>("RowVersion")
@@ -1289,6 +1617,44 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("UpdatedBy");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", "GlobalConfiguration")
+                        .WithMany("GlobalConfigurationHistories")
+                        .HasForeignKey("GlobalConfigurationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "RestoredBy")
+                        .WithMany()
+                        .HasForeignKey("RestoredById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("GlobalConfiguration");
+
+                    b.Navigation("RestoredBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
@@ -1321,6 +1687,23 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("App");
 
                     b.Navigation("Identifier");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", "ProviderRegistry")
+                        .WithMany()
+                        .HasForeignKey("ProviderRegistryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ProviderRegistry");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -1652,6 +2035,11 @@ namespace OpenSettings.Migrations.Sqlite.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("Instances");
 
                     b.Navigation("Settings");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Navigation("GlobalConfigurationHistories");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>

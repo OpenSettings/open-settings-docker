@@ -2,10 +2,29 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+	<AssemblyName>OpenSettings.Migrations.Oracle</AssemblyName>
+	<Product>OpenSettings.Migrations.Oracle</Product>
+	<Authors>OpenSettings</Authors>
+	<Copyright>Copyright (c) OpenSettings 2024</Copyright>
+	<RepositoryType>git</RepositoryType>
+	<PackageIcon>open-settings-logo.png</PackageIcon>
+	<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	<NoWarn>$(NoWarn);1591</NoWarn>
+	<AssemblyOriginatorKeyFile>OpenSettings.Migrations.Oracle.snk</AssemblyOriginatorKeyFile>
+	<SignAssembly>true</SignAssembly>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
+  	 <None Include="..\..\logo\open-settings-logo.png" Pack="true" PackagePath="\" Visible="false" />
+  	 <None Include="README.md" Pack="true" PackagePath="\" Visible="false" />
+  	 <None Include="..\..\LICENSE.md" Pack="true" PackagePath="\" Visible="false" />
+  	 <None Include="OpenSettings.Migrations.Oracle.snk" Visible="false" />
+  </ItemGroup>
+
+	 <ItemGroup>
     <PackageReference Include="Oracle.EntityFrameworkCore" Version="9.23.60" />
   </ItemGroup>
 

@@ -1,8 +1,11 @@
 #Requires -Version 5.0
 
+param(
+    [string]$Version = "v1_2"
+)
+
 Set-Location -Path ..\
 
-$VERSION = if ($args.Count -gt 0) { $args[0] } else { "V1_0" }
 $providers = @("MySql", "Oracle", "PostgreSql", "Sqlite", "SqlServer")
 
 # Starting Db Containers
@@ -20,7 +23,7 @@ foreach ($provider in $providers) {
     $outputPath = "Data/Migrations/OpenSettings/OpenSettingsDb"
 
     Write-Host "Running migration for $provider..."
-    dotnet ef migrations add OpenSettingsDbMigration_$VERSION `
+    dotnet ef migrations add OpenSettingsDbMigration_$Version `
         --project $projectPath `
         --startup-project src\OpenSettings.Api `
         -c OpenSettingsDbContext `

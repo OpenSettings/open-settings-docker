@@ -300,6 +300,185 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.ToTable("Configurations");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.DataProtectionKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ActivationDate")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("EncryptionAlgorithm")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<DateTime>("ExpiryDate")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("FriendlyName")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<Guid>("KeyId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<string>("MasterKey")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("ValidationAlgorithm")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("Xml")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DataProtectionKeys");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("RAW(2000)");
+
+                    b.Property<int>("GlobalConfigurationId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<Guid?>("RestoredById")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("RAW(2000)");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("NVARCHAR2(450)");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("NVARCHAR2(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("GlobalConfigurationId");
+
+                    b.HasIndex("RestoredById");
+
+                    b.HasIndex("Version");
+
+                    b.HasIndex("Slug", "GlobalConfigurationId")
+                        .IsUnique()
+                        .HasFilter("\"Slug\" IS NOT NULL");
+
+                    b.ToTable("GlobalConfigurationHistories");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("RAW(2000)");
+
+                    b.Property<int?>("IdentifierId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("KeyLowercase")
+                        .HasColumnType("NVARCHAR2(450)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("RAW(2000)");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("KeyLowercase", "ClientId", "IdentifierId")
+                        .IsUnique()
+                        .HasFilter("\"KeyLowercase\" IS NOT NULL AND \"ClientId\" IS NOT NULL AND \"IdentifierId\" IS NOT NULL");
+
+                    b.ToTable("GlobalConfigurations");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.Property<int>("Id")
@@ -379,9 +558,6 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<int>("IdentifierId")
                         .HasColumnType("NUMBER(10)");
 
-                    b.Property<string>("IpAddress")
-                        .HasColumnType("NVARCHAR2(2000)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("NUMBER(1)");
 
@@ -394,7 +570,13 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<string>("NameLowercase")
                         .HasColumnType("NVARCHAR2(450)");
 
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("NVARCHAR2(2000)");
+
                     b.PrimitiveCollection<string>("ReloadStrategies")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("RemoteIpAddress")
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.Property<int>("ServiceType")
@@ -502,7 +684,7 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                         .HasMaxLength(100)
                         .HasColumnType("NVARCHAR2(100)");
 
-                    b.Property<DateTime>("ExpiryTime")
+                    b.Property<DateTime>("ExpiryDate")
                         .HasColumnType("TIMESTAMP(7)");
 
                     b.Property<string>("Owner")
@@ -512,6 +694,81 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.HasKey("Key");
 
                     b.ToTable("Locks");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<string>("AccessToken")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<DateTimeOffset?>("AccessTokenExpiryDate")
+                        .HasColumnType("TIMESTAMP(7) WITH TIME ZONE");
+
+                    b.Property<Guid>("Audience")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<int>("AuthMethod")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("AuthType")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<bool>("IsSuccessful")
+                        .HasColumnType("NUMBER(1)");
+
+                    b.Property<Guid>("Issuer")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<string>("Metadata")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<Guid?>("ProviderRegistryId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<DateTimeOffset?>("RefreshTokenExpiryDate")
+                        .HasColumnType("TIMESTAMP(7) WITH TIME ZONE");
+
+                    b.Property<string>("RemoteIpAddress")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("Scopes")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<Guid>("StateId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("RAW(16)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedOn");
+
+                    b.HasIndex("ProviderRegistryId");
+
+                    b.HasIndex("StateId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("StateId", "AuthMethod", "CreatedOn", "IsSuccessful");
+
+                    b.ToTable("LoginEntries");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -566,6 +823,59 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.HasIndex("UpdatedById");
 
                     b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("RAW(16)");
+
+                    b.Property<string>("ClientIdLowercase")
+                        .HasColumnType("NVARCHAR2(450)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("Host")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("InstanceDynamicId")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<DateTime>("LastHeartbeatOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<int>("Scheme")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientIdLowercase");
+
+                    b.HasIndex("LastHeartbeatOn");
+
+                    b.HasIndex("Type");
+
+                    b.ToTable("ProviderRegistries");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", b =>
@@ -623,11 +933,9 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingHistorySqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("NUMBER(10)");
-
-                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("RAW(16)");
 
                     b.Property<int>("CompressionLevel")
                         .HasColumnType("NUMBER(10)");
@@ -647,6 +955,9 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<Guid?>("RestoredById")
                         .HasColumnType("RAW(16)");
 
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("TIMESTAMP(7)");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .HasColumnType("RAW(2000)");
@@ -659,9 +970,6 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
 
                     b.Property<string>("Slug")
                         .HasColumnType("NVARCHAR2(450)");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("TIMESTAMP(7)");
 
                     b.Property<string>("Version")
                         .HasColumnType("NVARCHAR2(450)");
@@ -1145,8 +1453,8 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                         .ValueGeneratedOnAdd()
                         .HasColumnType("RAW(16)");
 
-                    b.Property<string>("AuthScheme")
-                        .HasColumnType("NVARCHAR2(2000)");
+                    b.Property<int>("AuthType")
+                        .HasColumnType("NUMBER(10)");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("TIMESTAMP(7)");
@@ -1160,7 +1468,31 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<string>("EmailLowercase")
                         .HasColumnType("NVARCHAR2(2000)");
 
+                    b.Property<string>("ExternalId")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("FamilyName")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("FamilyNameLowercase")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("FullNameLowercase")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("GivenName")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("GivenNameLowercase")
+                        .HasColumnType("NVARCHAR2(2000)");
+
                     b.Property<string>("HashedPassword")
+                        .HasColumnType("NVARCHAR2(2000)");
+
+                    b.Property<string>("IdentityProvider")
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.Property<string>("Initials")
@@ -1169,19 +1501,19 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Property<bool>("IsActive")
                         .HasColumnType("NUMBER(1)");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("NUMBER(1)");
+
                     b.Property<DateTime>("LastLogin")
                         .HasColumnType("TIMESTAMP(7)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Locale")
                         .HasColumnType("NVARCHAR2(2000)");
 
-                    b.Property<string>("NameLowercase")
+                    b.Property<string>("MiddleName")
                         .HasColumnType("NVARCHAR2(2000)");
 
-                    b.Property<string>("OAuthProvider")
-                        .HasColumnType("NVARCHAR2(2000)");
-
-                    b.Property<string>("ProviderId")
+                    b.Property<string>("PictureUrl")
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.Property<byte[]>("RowVersion")
@@ -1333,6 +1665,44 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("UpdatedBy");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", "GlobalConfiguration")
+                        .WithMany("GlobalConfigurationHistories")
+                        .HasForeignKey("GlobalConfigurationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "RestoredBy")
+                        .WithMany()
+                        .HasForeignKey("RestoredById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("GlobalConfiguration");
+
+                    b.Navigation("RestoredBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
@@ -1365,6 +1735,23 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("App");
 
                     b.Navigation("Identifier");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", "ProviderRegistry")
+                        .WithMany()
+                        .HasForeignKey("ProviderRegistryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ProviderRegistry");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -1696,6 +2083,11 @@ namespace OpenSettings.Migrations.Oracle.Data.Migrations.OpenSettings.OpenSettin
                     b.Navigation("Instances");
 
                     b.Navigation("Settings");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
+                {
+                    b.Navigation("GlobalConfigurationHistories");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
