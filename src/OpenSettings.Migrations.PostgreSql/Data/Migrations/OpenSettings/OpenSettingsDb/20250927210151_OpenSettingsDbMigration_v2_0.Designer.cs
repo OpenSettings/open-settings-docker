@@ -12,8 +12,8 @@ using OpenSettings.Domains.Sql.DataContext;
 namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSettingsDb
 {
     [DbContext(typeof(OpenSettingsDbContext))]
-    [Migration("20250823195018_OpenSettingsDbMigration_v1_2")]
-    partial class OpenSettingsDbMigration_v1_2
+    [Migration("20250927210151_OpenSettingsDbMigration_v2_0")]
+    partial class OpenSettingsDbMigration_v2_0
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,217 +25,14 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppConfigurationSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
 
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
-
-                    b.Property<string>("NameLowercase")
-                        .HasColumnType("text");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("text");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("UpdatedById")
+                    b.Property<Guid>("AppId")
                         .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("NameLowercase")
-                        .IsUnique();
-
-                    b.HasIndex("Slug")
-                        .IsUnique();
-
-                    b.HasIndex("SortOrder");
-
-                    b.HasIndex("UpdatedById");
-
-                    b.ToTable("AppGroups");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppIdentifierMappingSqlModel", b =>
-                {
-                    b.Property<int>("AppId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("IdentifierId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("UpdatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("AppId", "IdentifierId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("IdentifierId");
-
-                    b.HasIndex("SortOrder");
-
-                    b.HasIndex("UpdatedById");
-
-                    b.ToTable("AppIdentifierMappings");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid>("ClientId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ClientIdLowercase")
-                        .HasColumnType("text");
-
-                    b.Property<string>("ClientName")
-                        .HasColumnType("text");
-
-                    b.Property<string>("ClientNameLowercase")
-                        .HasColumnType("text");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DisplayName")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DisplayNameLowercase")
-                        .HasColumnType("text");
-
-                    b.Property<int?>("GroupId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("HashedClientSecret")
-                        .HasColumnType("text");
-
-                    b.Property<string>("ImageUrl")
-                        .HasColumnType("text");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("text");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Type")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("UpdatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("WikiUrl")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClientId")
-                        .IsUnique();
-
-                    b.HasIndex("ClientNameLowercase");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("GroupId");
-
-                    b.HasIndex("Slug")
-                        .IsUnique();
-
-                    b.HasIndex("UpdatedById");
-
-                    b.ToTable("Apps");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagMappingSqlModel", b =>
-                {
-                    b.Property<int>("AppId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("TagId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("AppId", "TagId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("TagId");
-
-                    b.ToTable("AppTagMappings");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ConfigurationSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AppId")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Consumer")
                         .HasColumnType("text");
@@ -249,8 +46,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("IdentifierId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("IdentifierId")
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("IgnoreIndividualIgnoreOnFileChange")
                         .HasColumnType("boolean");
@@ -280,6 +77,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<bool>("StoreInSeparateFile")
                         .HasColumnType("boolean");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("UpdatedById")
                         .HasColumnType("uuid");
 
@@ -292,15 +92,572 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("IdentifierId");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("UpdatedById");
 
                     b.HasIndex("AppId", "IdentifierId")
                         .IsUnique();
 
-                    b.ToTable("Configurations");
+                    b.ToTable("AppConfigurations", (string)null);
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.DataProtectionKey", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("SortOrder");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("TenantId", "Slug")
+                        .IsUnique();
+
+                    b.ToTable("AppGroups", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppIdentifierMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("AppId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("IdentifierId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("AppId", "IdentifierId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("IdentifierId");
+
+                    b.HasIndex("SortOrder");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("AppIdentifierMappings", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppInstanceSqlModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid>("AppId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("DataAccessType")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("DynamicId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Environment")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("IdentifierId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("MachineName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PackVersion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReloadStrategies")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RemoteIpAddress")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ServiceType")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Urls")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdentifierId");
+
+                    b.HasIndex("NameLowercase");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("AppId", "IdentifierId", "Slug")
+                        .IsUnique();
+
+                    b.ToTable("AppInstances", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingClassSqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppSettingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("Identifier")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Namespace")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Properties")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("RowVersion")
+                        .HasColumnType("bytea");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppSettingId")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("AppSettingClasses", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingHistorySqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppSettingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("bytea");
+
+                    b.Property<Guid?>("RestoredById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("RestoredOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppSettingId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("RestoredById");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("Version");
+
+                    b.HasIndex("Slug", "AppSettingId")
+                        .IsUnique();
+
+                    b.ToTable("AppSettingHistories", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingSqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CompressionLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompressionType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ComputedIdentifier")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CopiedFromId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CopiedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("Data")
+                        .HasColumnType("bytea");
+
+                    b.Property<bool>("DataRestored")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("DataValidationDisabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("IdentifierId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool?>("IgnoreOnFileChange")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsCopied")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDraft")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("RegistrationMode")
+                        .HasColumnType("integer");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("SerializerType")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("StoreInSeparateFile")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("IdentifierId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("AppId", "IdentifierId", "ComputedIdentifier")
+                        .IsUnique();
+
+                    b.ToTable("AppSettings", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("AppGroupId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ClientIdLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClientName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClientNameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DisplayNameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<string>("HashedClientSecret")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WikiUrl")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppGroupId");
+
+                    b.HasIndex("ClientNameLowercase");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("TenantId", "ClientId")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId", "Slug")
+                        .IsUnique();
+
+                    b.ToTable("Apps", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("AppId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppTagId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("AppId", "AppTagId");
+
+                    b.HasIndex("AppTagId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("AppTagMappings", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagSqlModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameLowercase")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("SortOrder");
+
+                    b.HasIndex("UpdatedById");
+
+                    b.HasIndex("TenantId", "NameLowercase")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId", "Slug")
+                        .IsUnique();
+
+                    b.ToTable("AppTags", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.DataProtectionKeySqlModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -340,7 +697,7 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasKey("Id");
 
-                    b.ToTable("DataProtectionKeys");
+                    b.ToTable("DataProtectionKeys", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationHistorySqlModel", b =>
@@ -367,11 +724,11 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<byte[]>("Data")
                         .HasColumnType("bytea");
 
-                    b.Property<int>("GlobalConfigurationId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("GlobalConfigurationId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int?>("IdentifierId")
-                        .HasColumnType("integer");
+                    b.Property<Guid?>("IdentifierId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Key")
                         .HasColumnType("text");
@@ -395,6 +752,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("Slug")
                         .HasColumnType("text");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Version")
                         .HasColumnType("text");
 
@@ -406,21 +766,21 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("RestoredById");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("Version");
 
-                    b.HasIndex("Slug", "GlobalConfigurationId")
+                    b.HasIndex("KeyLowercase", "ClientId", "IdentifierId")
                         .IsUnique();
 
-                    b.ToTable("GlobalConfigurationHistories");
+                    b.ToTable("GlobalConfigurationHistories", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("ClientId")
                         .HasColumnType("uuid");
@@ -440,8 +800,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<byte[]>("Data")
                         .HasColumnType("bytea");
 
-                    b.Property<int?>("IdentifierId")
-                        .HasColumnType("integer");
+                    b.Property<Guid?>("IdentifierId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Key")
                         .HasColumnType("text");
@@ -456,6 +816,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<int>("SerializerType")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("UpdatedById")
                         .HasColumnType("uuid");
 
@@ -469,21 +832,21 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("CreatedById");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("UpdatedById");
 
                     b.HasIndex("KeyLowercase", "ClientId", "IdentifierId")
                         .IsUnique();
 
-                    b.ToTable("GlobalConfigurations");
+                    b.ToTable("GlobalConfigurations", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
@@ -507,6 +870,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<int>("SortOrder")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("UpdatedById")
                         .HasColumnType("uuid");
 
@@ -519,97 +885,21 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("NameLowercase");
 
-                    b.HasIndex("Slug")
-                        .IsUnique();
-
                     b.HasIndex("SortOrder");
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("Identifiers");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.InstanceSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AppId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int?>("DataAccessType")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("DynamicId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Environment")
-                        .HasColumnType("text");
-
-                    b.Property<int>("IdentifierId")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("MachineName")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
-
-                    b.Property<string>("NameLowercase")
-                        .HasColumnType("text");
-
-                    b.Property<string>("PackVersion")
-                        .HasColumnType("text");
-
-                    b.PrimitiveCollection<int[]>("ReloadStrategies")
-                        .HasColumnType("integer[]");
-
-                    b.Property<string>("RemoteIpAddress")
-                        .HasColumnType("text");
-
-                    b.Property<int>("ServiceType")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Urls")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Version")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("IdentifierId");
-
-                    b.HasIndex("NameLowercase");
-
-                    b.HasIndex("AppId", "IdentifierId", "Slug")
+                    b.HasIndex("TenantId", "Slug")
                         .IsUnique();
 
-                    b.ToTable("Instances");
+                    b.ToTable("Identifiers", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LicenseSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
@@ -623,8 +913,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.PrimitiveCollection<string[]>("Features")
-                        .HasColumnType("text[]");
+                    b.Property<string>("Features")
+                        .HasColumnType("text");
 
                     b.Property<string>("Holder")
                         .HasColumnType("text");
@@ -656,6 +946,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime?>("RevokedOn")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
@@ -670,7 +963,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.HasIndex("ReferenceIdLowercase")
                         .IsUnique();
 
-                    b.ToTable("Licenses");
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Licenses", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LockSqlModel", b =>
@@ -686,9 +981,14 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Key");
 
-                    b.ToTable("Locks");
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Locks", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
@@ -742,6 +1042,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<Guid>("StateId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
@@ -759,11 +1062,13 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("StateId");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("UserId");
 
                     b.HasIndex("StateId", "AuthMethod", "CreatedOn", "IsSuccessful");
 
-                    b.ToTable("LoginEntries");
+                    b.ToTable("LoginEntries", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", b =>
@@ -799,6 +1104,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<int>("Source")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Title")
                         .HasColumnType("text");
 
@@ -815,9 +1123,11 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("CreatedById");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ProviderRegistrySqlModel", b =>
@@ -870,225 +1180,32 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("Type");
 
-                    b.ToTable("ProviderRegistries");
+                    b.ToTable("ProviderRegistries", (string)null);
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("FullName")
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("Identifier")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Namespace")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Properties")
-                        .HasColumnType("text");
-
-                    b.Property<byte[]>("RowVersion")
-                        .HasColumnType("bytea");
-
-                    b.Property<int>("SettingId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("UpdatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("SettingId")
-                        .IsUnique();
-
-                    b.HasIndex("UpdatedById");
-
-                    b.ToTable("SettingClasses");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingHistorySqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TenantSqlModel", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<int>("CompressionLevel")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CompressionType")
-                        .HasColumnType("integer");
-
                     b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<byte[]>("Data")
-                        .HasColumnType("bytea");
-
-                    b.Property<Guid?>("RestoredById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("RestoredOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
-                    b.Property<int>("SerializerType")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("SettingId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Slug")
+                    b.Property<string>("DisplayName")
                         .HasColumnType("text");
 
-                    b.Property<string>("Version")
+                    b.Property<string>("DisplayNameLowercase")
                         .HasColumnType("text");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("RestoredById");
-
-                    b.HasIndex("SettingId");
-
-                    b.HasIndex("Version");
-
-                    b.HasIndex("Slug", "SettingId")
-                        .IsUnique();
-
-                    b.ToTable("SettingHistories");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AppId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CompressionLevel")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CompressionType")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("ComputedIdentifier")
-                        .HasColumnType("uuid");
-
-                    b.Property<int?>("CopiedFromId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime?>("CopiedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<byte[]>("Data")
-                        .HasColumnType("bytea");
-
-                    b.Property<bool>("DataRestored")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("DataValidationDisabled")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("IdentifierId")
-                        .HasColumnType("integer");
-
-                    b.Property<bool?>("IgnoreOnFileChange")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsCopied")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsDraft")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("RegistrationMode")
-                        .HasColumnType("integer");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
-                    b.Property<int>("SerializerType")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("StoreInSeparateFile")
-                        .HasColumnType("boolean");
-
-                    b.Property<Guid?>("UpdatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Version")
+                    b.Property<string>("EmailAddress")
                         .HasColumnType("text");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("CopiedFromId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("IdentifierId");
-
-                    b.HasIndex("UpdatedById");
-
-                    b.HasIndex("AppId", "IdentifierId", "ComputedIdentifier")
-                        .IsUnique();
-
-                    b.ToTable("Settings");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TagSqlModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .HasColumnType("text");
@@ -1096,15 +1213,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("NameLowercase")
                         .HasColumnType("text");
 
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .HasColumnType("bytea");
-
                     b.Property<string>("Slug")
                         .HasColumnType("text");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("integer");
 
                     b.Property<Guid?>("UpdatedById")
                         .HasColumnType("uuid");
@@ -1116,17 +1226,33 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("CreatedById");
 
-                    b.HasIndex("NameLowercase")
-                        .IsUnique();
-
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.HasIndex("SortOrder");
-
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("Tags");
+                    b.ToTable("Tenants", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TenantUserMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("TenantId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("TenantUserMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserClaimMappingSqlModel", b =>
@@ -1134,8 +1260,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("ClaimId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserClaimId")
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
@@ -1143,22 +1269,25 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("UserId", "ClaimId");
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
 
-                    b.HasIndex("ClaimId");
+                    b.HasKey("UserId", "UserClaimId");
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("UserClaimMappings");
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UserClaimId");
+
+                    b.ToTable("UserClaimMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
@@ -1168,6 +1297,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Property<string>("Slug")
                         .HasColumnType("text");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Type")
                         .HasColumnType("text");
@@ -1186,33 +1318,10 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Slug")
+                    b.HasIndex("TenantId", "Slug")
                         .IsUnique();
 
-                    b.ToTable("UserClaims");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupClaimMappingModel", b =>
-                {
-                    b.Property<int>("GroupId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ClaimId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("GroupId", "ClaimId");
-
-                    b.HasIndex("ClaimId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.ToTable("UserGroupClaimMappings");
+                    b.ToTable("UserClaims", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupMappingSqlModel", b =>
@@ -1220,8 +1329,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("GroupId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserGroupId")
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
@@ -1229,19 +1338,24 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("UserId", "GroupId");
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserId", "UserGroupId");
 
                     b.HasIndex("CreatedById");
 
-                    b.HasIndex("GroupId");
+                    b.HasIndex("TenantId");
 
-                    b.ToTable("UserGroupMappings");
+                    b.HasIndex("UserGroupId");
+
+                    b.ToTable("UserGroupMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupNotificationMappingSqlModel", b =>
                 {
-                    b.Property<int>("GroupId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserGroupId")
+                        .HasColumnType("uuid");
 
                     b.Property<Guid>("NotificationId")
                         .HasColumnType("uuid");
@@ -1252,22 +1366,25 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("GroupId", "NotificationId");
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserGroupId", "NotificationId");
 
                     b.HasIndex("CreatedById");
 
                     b.HasIndex("NotificationId");
 
-                    b.ToTable("UserGroupNotificationMappings");
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("UserGroupNotificationMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
@@ -1281,15 +1398,46 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("Slug")
                         .HasColumnType("text");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Slug")
+                    b.HasIndex("TenantId", "Slug")
                         .IsUnique();
 
-                    b.ToTable("UserGroups");
+                    b.ToTable("UserGroups", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupUserClaimMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("UserGroupId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserClaimId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserGroupId", "UserClaimId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UserClaimId");
+
+                    b.ToTable("UserGroupUserClaimMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserNotificationMappingSqlModel", b =>
@@ -1321,6 +1469,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime?>("OpenedOn")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
@@ -1333,53 +1484,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.HasIndex("NotificationId");
 
-                    b.ToTable("UserNotificationMappings");
-                });
+                    b.HasIndex("TenantId");
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleClaimMappingModel", b =>
-                {
-                    b.Property<int>("RoleId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ClaimId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("RoleId", "ClaimId");
-
-                    b.HasIndex("ClaimId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.ToTable("UserRoleClaimMappings");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleGroupMappingModel", b =>
-                {
-                    b.Property<int>("RoleId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("GroupId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("CreatedById")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("RoleId", "GroupId");
-
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("GroupId");
-
-                    b.ToTable("UserRoleGroupMappings");
+                    b.ToTable("UserNotificationMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleMappingSqlModel", b =>
@@ -1387,8 +1494,8 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserRoleId")
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("CreatedById")
                         .HasColumnType("uuid");
@@ -1396,22 +1503,25 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("UserId", "RoleId");
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserId", "UserRoleId");
 
                     b.HasIndex("CreatedById");
 
-                    b.HasIndex("RoleId");
+                    b.HasIndex("TenantId");
 
-                    b.ToTable("UserRoleMappings");
+                    b.HasIndex("UserRoleId");
+
+                    b.ToTable("UserRoleMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("timestamp with time zone");
@@ -1425,15 +1535,74 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("Slug")
                         .HasColumnType("text");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Slug")
+                    b.HasIndex("TenantId", "Slug")
                         .IsUnique();
 
-                    b.ToTable("UserRoles");
+                    b.ToTable("UserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleUserClaimMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("UserRoleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserClaimId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserRoleId", "UserClaimId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UserClaimId");
+
+                    b.ToTable("UserRoleUserClaimMappings", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleUserGroupMappingSqlModel", b =>
+                {
+                    b.Property<Guid>("UserRoleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserGroupId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CreatedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserRoleId", "UserGroupId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("UserGroupId");
+
+                    b.ToTable("UserRoleUserGroupMappings", (string)null);
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserSqlModel", b =>
@@ -1502,6 +1671,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Property<string>("MiddleName")
                         .HasColumnType("text");
 
+                    b.Property<string>("MiddleNameLowercase")
+                        .HasColumnType("text");
+
                     b.Property<string>("PictureUrl")
                         .HasColumnType("text");
 
@@ -1526,7 +1698,44 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppConfigurationSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
+                        .WithMany("AppConfigurations")
+                        .HasForeignKey("AppId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", "Identifier")
+                        .WithMany()
+                        .HasForeignKey("IdentifierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("App");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Identifier");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UpdatedBy");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", b =>
@@ -1535,11 +1744,17 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -1562,6 +1777,10 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
@@ -1572,36 +1791,70 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Navigation("Identifier");
 
+                    b.Navigation("Tenant");
+
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppInstanceSqlModel", b =>
                 {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
+                        .WithMany("AppInstances")
+                        .HasForeignKey("AppId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", "Identifier")
+                        .WithMany()
+                        .HasForeignKey("IdentifierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("App");
+
+                    b.Navigation("Identifier");
+
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingClassSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSettingSqlModel", "AppSetting")
+                        .WithOne("AppSettingClass")
+                        .HasForeignKey("OpenSettings.Domains.Sql.Entities.AppSettingClassSqlModel", "AppSettingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", "Group")
-                        .WithMany("Apps")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
 
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
+                    b.Navigation("AppSetting");
+
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Group");
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagMappingSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingHistorySqlModel", b =>
                 {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
-                        .WithMany("AppTagMappings")
-                        .HasForeignKey("AppId")
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSettingSqlModel", "AppSetting")
+                        .WithMany("AppSettingHistories")
+                        .HasForeignKey("AppSettingId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1609,23 +1862,27 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.TagSqlModel", "Tag")
-                        .WithMany("AppTagMappings")
-                        .HasForeignKey("TagId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "RestoredBy")
+                        .WithMany()
+                        .HasForeignKey("RestoredById");
 
-                    b.Navigation("App");
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("AppSetting");
 
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Tag");
+                    b.Navigation("RestoredBy");
+
+                    b.Navigation("Tenant");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.ConfigurationSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingSqlModel", b =>
                 {
                     b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
-                        .WithMany("Configurations")
+                        .WithMany("AppSettings")
                         .HasForeignKey("AppId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1640,6 +1897,10 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
@@ -1649,6 +1910,88 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("CreatedBy");
 
                     b.Navigation("Identifier");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", "AppGroup")
+                        .WithMany("Apps")
+                        .HasForeignKey("AppGroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("AppGroup");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagMappingSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
+                        .WithMany("AppTagMappings")
+                        .HasForeignKey("AppId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppTagSqlModel", "AppTag")
+                        .WithMany("AppTagMappings")
+                        .HasForeignKey("AppTagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("App");
+
+                    b.Navigation("AppTag");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -1669,11 +2012,17 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("RestoredById");
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.Navigation("CreatedBy");
 
                     b.Navigation("GlobalConfiguration");
 
                     b.Navigation("RestoredBy");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
@@ -1682,11 +2031,17 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -1697,32 +2052,37 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById");
 
                     b.Navigation("CreatedBy");
 
+                    b.Navigation("Tenant");
+
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.InstanceSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LicenseSqlModel", b =>
                 {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
-                        .WithMany("Instances")
-                        .HasForeignKey("AppId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", "Identifier")
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
                         .WithMany()
-                        .HasForeignKey("IdentifierId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TenantId");
 
-                    b.Navigation("App");
+                    b.Navigation("Tenant");
+                });
 
-                    b.Navigation("Identifier");
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LockSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.LoginEntrySqlModel", b =>
@@ -1732,12 +2092,17 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .HasForeignKey("ProviderRegistryId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
                         .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .HasForeignKey("UserId");
 
                     b.Navigation("ProviderRegistry");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
                 });
@@ -1748,26 +2113,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
                         .WithMany()
-                        .HasForeignKey("UpdatedById");
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("UpdatedBy");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", b =>
-                {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
-                        .WithMany()
-                        .HasForeignKey("CreatedById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.SettingSqlModel", "Setting")
-                        .WithOne("SettingClass")
-                        .HasForeignKey("OpenSettings.Domains.Sql.Entities.SettingClassSqlModel", "SettingId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TenantId");
 
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
                         .WithMany()
@@ -1775,72 +2123,12 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Setting");
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingHistorySqlModel", b =>
-                {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
-                        .WithMany()
-                        .HasForeignKey("CreatedById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "RestoredBy")
-                        .WithMany()
-                        .HasForeignKey("RestoredById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.SettingSqlModel", "Setting")
-                        .WithMany("SettingHistories")
-                        .HasForeignKey("SettingId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("RestoredBy");
-
-                    b.Navigation("Setting");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingSqlModel", b =>
-                {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.AppSqlModel", "App")
-                        .WithMany("Settings")
-                        .HasForeignKey("AppId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.SettingSqlModel", "CopiedFrom")
-                        .WithMany()
-                        .HasForeignKey("CopiedFromId");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
-                        .WithMany()
-                        .HasForeignKey("CreatedById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.IdentifierSqlModel", "Identifier")
-                        .WithMany()
-                        .HasForeignKey("IdentifierId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "UpdatedBy")
-                        .WithMany()
-                        .HasForeignKey("UpdatedById");
-
-                    b.Navigation("App");
-
-                    b.Navigation("CopiedFrom");
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("Identifier");
-
-                    b.Navigation("UpdatedBy");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TagSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TenantSqlModel", b =>
                 {
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
                         .WithMany()
@@ -1853,19 +2141,42 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("CreatedBy");
 
                     b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TenantUserMappingSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany("TenantUserMappings")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
+                        .WithMany("TenantUserMappings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserClaimMappingSqlModel", b =>
                 {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "Claim")
-                        .WithMany("UserClaimMappings")
-                        .HasForeignKey("ClaimId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "UserClaim")
+                        .WithMany("UserClaimMappings")
+                        .HasForeignKey("UserClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
                         .WithMany("UserClaimMappings")
@@ -1873,36 +2184,22 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Claim");
-
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
+
+                    b.Navigation("UserClaim");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupClaimMappingModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", b =>
                 {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "Claim")
-                        .WithMany("GroupClaimMappings")
-                        .HasForeignKey("ClaimId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
                         .WithMany()
-                        .HasForeignKey("CreatedById");
+                        .HasForeignKey("TenantId");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "Group")
-                        .WithMany("GroupClaimMappings")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Claim");
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("Group");
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupMappingSqlModel", b =>
@@ -1911,9 +2208,13 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "Group")
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "UserGroup")
                         .WithMany("UserGroupMappings")
-                        .HasForeignKey("GroupId")
+                        .HasForeignKey("UserGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1925,9 +2226,11 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Group");
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
+
+                    b.Navigation("UserGroup");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupNotificationMappingSqlModel", b =>
@@ -1936,23 +2239,69 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "Group")
-                        .WithMany("GroupNotificationMappings")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("OpenSettings.Domains.Sql.Entities.NotificationSqlModel", "Notification")
                         .WithMany("UserGroupNotificationMappings")
                         .HasForeignKey("NotificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "UserGroup")
+                        .WithMany("UserGroupNotificationMappings")
+                        .HasForeignKey("UserGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Group");
-
                     b.Navigation("Notification");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UserGroup");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupUserClaimMappingSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "UserClaim")
+                        .WithMany("UserGroupUserClaimMappings")
+                        .HasForeignKey("UserClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "UserGroup")
+                        .WithMany("UserGroupUserClaimMappings")
+                        .HasForeignKey("UserGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UserClaim");
+
+                    b.Navigation("UserGroup");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserNotificationMappingSqlModel", b =>
@@ -1967,6 +2316,10 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
                         .WithMany("UserNotificationMappings")
                         .HasForeignKey("UserId")
@@ -1977,57 +2330,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
 
                     b.Navigation("Notification");
 
+                    b.Navigation("Tenant");
+
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleClaimMappingModel", b =>
-                {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "Claim")
-                        .WithMany("RoleClaimMappings")
-                        .HasForeignKey("ClaimId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
-                        .WithMany()
-                        .HasForeignKey("CreatedById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "Role")
-                        .WithMany("RoleClaimMappings")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Claim");
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("Role");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleGroupMappingModel", b =>
-                {
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
-                        .WithMany()
-                        .HasForeignKey("CreatedById");
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "Group")
-                        .WithMany("RoleGroupMappings")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "Role")
-                        .WithMany("RoleGroupMappings")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("Group");
-
-                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleMappingSqlModel", b =>
@@ -2036,11 +2341,9 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .WithMany()
                         .HasForeignKey("CreatedById");
 
-                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "Role")
-                        .WithMany("UserRoleMappings")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
 
                     b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "User")
                         .WithMany("UserRoleMappings")
@@ -2048,11 +2351,90 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "UserRole")
+                        .WithMany("UserRoleMappings")
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Role");
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
+
+                    b.Navigation("UserRole");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleUserClaimMappingSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", "UserClaim")
+                        .WithMany("UserRoleUserClaimMappings")
+                        .HasForeignKey("UserClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "UserRole")
+                        .WithMany("UserRoleUserClaimMappings")
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UserClaim");
+
+                    b.Navigation("UserRole");
+                });
+
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleUserGroupMappingSqlModel", b =>
+                {
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserSqlModel", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.TenantSqlModel", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId");
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", "UserGroup")
+                        .WithMany("UserRoleUserGroupMappings")
+                        .HasForeignKey("UserGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", "UserRole")
+                        .WithMany("UserRoleUserGroupMappings")
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("UserGroup");
+
+                    b.Navigation("UserRole");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppGroupSqlModel", b =>
@@ -2060,17 +2442,29 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("Apps");
                 });
 
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSettingSqlModel", b =>
+                {
+                    b.Navigation("AppSettingClass");
+
+                    b.Navigation("AppSettingHistories");
+                });
+
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppSqlModel", b =>
                 {
+                    b.Navigation("AppConfigurations");
+
                     b.Navigation("AppIdentifierMappings");
 
+                    b.Navigation("AppInstances");
+
+                    b.Navigation("AppSettings");
+
                     b.Navigation("AppTagMappings");
+                });
 
-                    b.Navigation("Configurations");
-
-                    b.Navigation("Instances");
-
-                    b.Navigation("Settings");
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.AppTagSqlModel", b =>
+                {
+                    b.Navigation("AppTagMappings");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.GlobalConfigurationSqlModel", b =>
@@ -2090,49 +2484,44 @@ namespace OpenSettings.Migrations.PostgreSql.Data.Migrations.OpenSettings.OpenSe
                     b.Navigation("UserNotificationMappings");
                 });
 
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.SettingSqlModel", b =>
+            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TenantSqlModel", b =>
                 {
-                    b.Navigation("SettingClass");
-
-                    b.Navigation("SettingHistories");
-                });
-
-            modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.TagSqlModel", b =>
-                {
-                    b.Navigation("AppTagMappings");
+                    b.Navigation("TenantUserMappings");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserClaimSqlModel", b =>
                 {
-                    b.Navigation("GroupClaimMappings");
-
-                    b.Navigation("RoleClaimMappings");
-
                     b.Navigation("UserClaimMappings");
+
+                    b.Navigation("UserGroupUserClaimMappings");
+
+                    b.Navigation("UserRoleUserClaimMappings");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserGroupSqlModel", b =>
                 {
-                    b.Navigation("GroupClaimMappings");
-
-                    b.Navigation("GroupNotificationMappings");
-
-                    b.Navigation("RoleGroupMappings");
-
                     b.Navigation("UserGroupMappings");
+
+                    b.Navigation("UserGroupNotificationMappings");
+
+                    b.Navigation("UserGroupUserClaimMappings");
+
+                    b.Navigation("UserRoleUserGroupMappings");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserRoleSqlModel", b =>
                 {
-                    b.Navigation("RoleClaimMappings");
-
-                    b.Navigation("RoleGroupMappings");
-
                     b.Navigation("UserRoleMappings");
+
+                    b.Navigation("UserRoleUserClaimMappings");
+
+                    b.Navigation("UserRoleUserGroupMappings");
                 });
 
             modelBuilder.Entity("OpenSettings.Domains.Sql.Entities.UserSqlModel", b =>
                 {
+                    b.Navigation("TenantUserMappings");
+
                     b.Navigation("UserClaimMappings");
 
                     b.Navigation("UserGroupMappings");

@@ -1,7 +1,7 @@
 #Requires -Version 5.0
 
 param(
-    [string]$Version = "v1_2"
+    [string]$Version = "v2_0"
 )
 
 Set-Location -Path ..\
